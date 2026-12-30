@@ -59,6 +59,7 @@ available as a public or reviewer-accessible artifact.
 Download and verify released data before running training:
 
 ```bash
+uv sync --frozen --extra dev --extra scent
 uv run enose-chem data download --destination .
 uv run enose-chem data verify --root . --manifest data/manifests/release.csv
 ```

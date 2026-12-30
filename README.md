@@ -23,8 +23,15 @@ The package supports Python 3.11 and 3.12. From a clean clone:
 
 ```bash
 uv sync --frozen --extra dev
-uv run pytest
 uv run enose-chem --help
+```
+
+To run the test suite or current-stack training smoke tests, include the
+PyTorch-bearing `scent` extra:
+
+```bash
+uv sync --frozen --extra dev --extra scent
+uv run pytest
 ```
 
 Install additional extras only when needed:
@@ -92,6 +99,7 @@ from Git. The release manifest supplies immutable SHA-256 checksums.
 Lightweight validation:
 
 ```bash
+uv sync --frozen --extra dev --extra scent
 uv run ruff check .
 uv run pytest
 ```
@@ -114,7 +122,7 @@ runtime as a portable container image or a documented environment with a stable
 digest.
 
 ```bash
-uv sync --frozen --extra dev
+uv sync --frozen --extra dev --extra scent
 uv run enose-chem data download --destination .
 uv run enose-chem data verify --root . --manifest data/manifests/release.csv
 
