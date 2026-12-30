@@ -1,0 +1,8 @@
+identifier: sensor_only
+modality: sensor
+source: sensor_recordings
+input_path: data/processed/targets/sensor_only.csv
+normalization: none
+components: []
+selection:
+  audit_path: data/processed/audits/sensor_only.csv

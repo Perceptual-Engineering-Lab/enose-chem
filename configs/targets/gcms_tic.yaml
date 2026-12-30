@@ -1,0 +1,9 @@
+identifier: gcms_tic
+modality: gcms
+source: foodb_compound_reference_spectra
+input_path: data/processed/targets/gcms_tic.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/gcms_tic.csv
+  audit_path: data/processed/audits/gcms_tic.csv

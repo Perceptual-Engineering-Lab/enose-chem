@@ -1,0 +1,9 @@
+identifier: shuffled_chemistry_control
+modality: control
+source: deterministic_generated
+input_path: data/processed/targets/shuffled_chemistry_control.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/processed/targets/ei_priority_gcms.csv
+  audit_path: data/processed/audits/shuffled_chemistry_control.csv

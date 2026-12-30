@@ -1,0 +1,9 @@
+identifier: quality_filtered_1h_nmr
+modality: nmr
+source: pubchem_compound_reference_spectra
+input_path: data/processed/targets/quality_filtered_1h_nmr.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/quality_filtered_1h_nmr.csv
+  audit_path: data/processed/audits/quality_filtered_1h_nmr.csv

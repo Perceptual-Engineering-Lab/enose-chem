@@ -1,0 +1,9 @@
+identifier: gcms_with_ci_fallback
+modality: gcms
+source: foodb_compound_reference_spectra
+input_path: data/processed/targets/gcms_with_ci_fallback.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/gcms_with_ci_fallback.csv
+  audit_path: data/processed/audits/gcms_with_ci_fallback.csv

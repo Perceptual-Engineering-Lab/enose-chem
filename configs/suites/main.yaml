@@ -1,0 +1,12 @@
+suite: main
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+experiments:
+  - sensor_only
+  - acquisition_agnostic_gcms
+  - ei_priority_gcms
+  - quality_filtered_1h_nmr
+  - total_area_1h_nmr
+  - scent_gcms
+  - rose_1h_nmr
+  - ei_priority_gcms_total_area_1h_nmr
+

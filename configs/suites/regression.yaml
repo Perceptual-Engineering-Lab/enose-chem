@@ -1,0 +1,5 @@
+suite: regression
+seeds: [42]
+experiments:
+  - sensor_only
+  - ei_priority_gcms

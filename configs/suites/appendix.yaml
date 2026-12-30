@@ -1,0 +1,18 @@
+suite: appendix
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+experiments:
+  - ei_only_gcms
+  - gcms_with_ci_fallback
+  - unfiltered_binned_1h_nmr
+  - random_class_vector_control
+  - shuffled_chemistry_control
+  - learned_class_vector_control
+  - experimental_lcms_rt_tic_mapped_31
+  - gcms_tic
+  - gcms_volatility
+  - recording_holdout_ei_priority_gcms
+  - source_matched_binned_1h_nmr
+  - source_matched_rose_1h_nmr
+  - ei_priority_gcms_source_matched_binned_1h_nmr
+  - ei_priority_gcms_source_matched_rose_1h_nmr
+

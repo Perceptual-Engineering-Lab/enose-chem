@@ -1,0 +1,9 @@
+identifier: ei_only_gcms
+modality: gcms
+source: foodb_compound_reference_spectra
+input_path: data/processed/targets/ei_only_gcms.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/ei_only_gcms.csv
+  audit_path: data/processed/audits/ei_only_gcms.csv

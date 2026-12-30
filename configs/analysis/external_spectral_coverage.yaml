@@ -1,0 +1,5 @@
+input: data/processed/audits/external_spectral_coverage.csv
+output: results/canonical/external_spectral_coverage.json
+group_by: [source, modality, acquisition]
+measures: [linked_compounds, available_spectra, usable_spectra]
+

@@ -1,0 +1,7 @@
+suite: matched_coverage_10seed
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+experiments:
+  - matched_443_full_reference_ei_priority_gcms
+  - matched_443_ei_priority_gcms
+  - matched_443_source_matched_binned_1h_nmr
+  - matched_443_ei_priority_gcms_source_matched_binned_1h_nmr

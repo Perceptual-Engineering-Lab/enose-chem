@@ -1,0 +1,22 @@
+identifier: scent_gcms_rose_1h_nmr
+target:
+  identifier: scent_gcms_rose_1h_nmr
+  modality: fusion
+  source: foundation_model_compound_embeddings
+  input_path: data/processed/targets/scent_gcms_rose_1h_nmr.csv
+  normalization: standard
+  components: [scent_gcms, rose_1h_nmr]
+model: scentformer
+window: 100
+differencing_period: 25
+learning_rate: 0.0003
+batch_size: 32
+epochs: 90
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+sensor_data: data/processed/sensor
+output_dir: results/runs
+resources:
+  cpus: 4
+  memory_mb: 32000
+  gpus: 1
+  runtime_minutes: 240

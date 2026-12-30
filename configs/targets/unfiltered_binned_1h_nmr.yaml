@@ -1,0 +1,9 @@
+identifier: unfiltered_binned_1h_nmr
+modality: nmr
+source: pubchem_compound_reference_spectra
+input_path: data/processed/targets/unfiltered_binned_1h_nmr.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/unfiltered_binned_1h_nmr.csv
+  audit_path: data/processed/audits/unfiltered_binned_1h_nmr.csv

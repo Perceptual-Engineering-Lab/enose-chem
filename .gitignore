@@ -1,0 +1,46 @@
+# Local environments and tool caches
+.venv/
+.env
+.env.*
+.python-version
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.snakemake/
+.apptainer/
+.singularity/
+.coverage
+htmlcov/
+
+# Build products
+dist/
+build/
+*.egg-info/
+
+# Local data and release staging
+data/raw/
+data/interim/
+data/processed/
+data/staging/
+
+# Training outputs and large artifacts
+checkpoints/
+weights/
+logs/
+results/*
+!results/canonical/
+!results/canonical/**
+*.pt
+*.pth
+*.ckpt
+*.sif
+*.sqsh
+
+# Internal agent/operator notes
+prompt.md
+paper.md
+EXPERIMENT_NAMING_AND_COMPARISON_GUIDE.md
+docs/
+NOTICE.md

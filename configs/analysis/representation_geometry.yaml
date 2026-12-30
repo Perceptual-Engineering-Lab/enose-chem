@@ -1,0 +1,11 @@
+input: results/canonical/representations.npz
+output: results/canonical/representation_geometry.json
+identifiers:
+  - sensor_only
+  - acquisition_agnostic_gcms
+  - ei_priority_gcms
+  - scent_gcms
+  - total_area_1h_nmr
+  - rose_1h_nmr
+metrics: [centered_kernel_alignment, pairwise_cosine_correlation]
+

@@ -1,0 +1,9 @@
+identifier: acquisition_agnostic_gcms
+modality: gcms
+source: foodb_compound_reference_spectra
+input_path: data/processed/targets/acquisition_agnostic_gcms.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/acquisition_agnostic_gcms.csv
+  audit_path: data/processed/audits/acquisition_agnostic_gcms.csv

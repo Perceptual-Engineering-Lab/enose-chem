@@ -1,0 +1,9 @@
+identifier: random_class_vector_control_realization_4
+modality: control
+source: smellnet_released_control_realization
+input_path: data/processed/targets/random_class_vector_control_realization_4.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/random_class_vector_control_realization_4.csv
+  audit_path: data/processed/audits/random_class_vector_control_realization_4.csv

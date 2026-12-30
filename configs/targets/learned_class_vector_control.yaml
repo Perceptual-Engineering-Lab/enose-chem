@@ -1,0 +1,10 @@
+identifier: learned_class_vector_control
+modality: control
+source: trainable_class_identity
+input_path: data/processed/targets/learned_class_vector_control.csv
+normalization: none
+components: []
+output_dim: 460
+selection:
+  source_path: data/interim/sources/class_labels.csv
+  audit_path: data/processed/audits/learned_class_vector_control.csv

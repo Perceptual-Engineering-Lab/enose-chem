@@ -1,0 +1,9 @@
+identifier: experimental_lcms_rt_tic_mapped_31
+modality: lcms
+source: metabolites_in_experimental_food_spectra
+input_path: data/processed/targets/experimental_lcms_rt_tic_mapped_31.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/experimental_lcms_rt_tic_mapped_31.csv
+  audit_path: data/processed/audits/experimental_lcms_rt_tic_mapped_31.csv

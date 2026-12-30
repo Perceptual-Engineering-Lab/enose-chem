@@ -1,0 +1,22 @@
+identifier: scent_acquisition_filtered_gcms
+target:
+  identifier: scent_gcms
+  modality: gcms
+  source: scent_compound_embeddings
+  input_path: data/processed/targets/scent_gcms.csv
+  normalization: standard
+model: scentformer
+window: 100
+differencing_period: 25
+learning_rate: 0.0003
+batch_size: 32
+epochs: 90
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+sensor_data: data/processed/sensor
+output_dir: results/runs
+resources:
+  cpus: 4
+  memory_mb: 32000
+  gpus: 1
+  runtime_minutes: 240
+

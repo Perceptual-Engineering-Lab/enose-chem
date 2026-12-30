@@ -1,0 +1,22 @@
+identifier: recording_holdout_sensor_only_fold_6
+target:
+  identifier: sensor_only
+  modality: sensor
+  source: sensor_baseline
+  normalization: standard
+  components: []
+model: scentformer
+window: 100
+differencing_period: 25
+learning_rate: 0.0003
+batch_size: 32
+epochs: 90
+seeds: [21, 42, 84]
+sensor_data: data/processed/sensor
+output_dir: results/runs
+resources:
+  cpus: 4
+  memory_mb: 32000
+  gpus: 1
+  runtime_minutes: 240
+held_out_recording: 6

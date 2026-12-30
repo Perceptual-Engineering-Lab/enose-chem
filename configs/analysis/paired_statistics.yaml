@@ -1,0 +1,7 @@
+input: results/canonical/per_seed_metrics.csv
+output: results/canonical/paired_statistics.json
+pair_keys: [seed]
+metric: accuracy_top1
+reference: sensor_only
+candidates: [acquisition_agnostic_gcms, ei_priority_gcms]
+

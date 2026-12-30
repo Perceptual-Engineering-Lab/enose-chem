@@ -1,0 +1,9 @@
+identifier: scent_gcms_rose_1h_nmr
+modality: fusion
+source: foundation_model_compound_embeddings
+input_path: data/processed/targets/scent_gcms_rose_1h_nmr.csv
+normalization: standard
+components: [scent_gcms, rose_1h_nmr]
+selection:
+  component_paths: [data/processed/targets/scent_gcms.csv, data/processed/targets/rose_1h_nmr.csv]
+  audit_path: data/processed/audits/scent_gcms_rose_1h_nmr.csv

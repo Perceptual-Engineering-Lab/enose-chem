@@ -1,0 +1,5 @@
+name,url,sha256,license,notes
+SmellNet original Hugging Face dataset,https://huggingface.co/datasets/DeweiFeng/SmellNet/tree/45405fec862fcd98cec03215b5e0d1477a377bec,,MIT,Upstream dataset observed at revision 45405fec862fcd98cec03215b5e0d1477a377bec; contains base sensor CSVs, gcms_processed files, and mixture-data configurations used as source/provenance for this derivative release.
+FooDB,https://foodb.ca/,,CC BY-NC 4.0 terms noted by FooDB,Upstream food chemistry database used for food-compound associations and food constituent context; this release does not redistribute the full FooDB database.
+PubChem,https://pubchem.ncbi.nlm.nih.gov/,,PubChem/NCBI source-specific terms apply,Upstream open chemistry resource used for compound identifiers and compound-level chemical/spectral records in NMR/source-matching paths; this release does not redistribute the full PubChem database.
+

@@ -1,0 +1,4 @@
+mode,food_compound_rows,unique_foods,unique_compounds,median_spectra_per_food_compound,max_spectra_per_food_compound
+1,18614,50,774,4.0,24
+2,20294,50,831,4.0,24
+3,20298,50,835,4.0,24

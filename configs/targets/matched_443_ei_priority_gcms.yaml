@@ -1,0 +1,9 @@
+identifier: matched_443_ei_priority_gcms
+modality: gcms
+source: foodb_compounds_restricted_to_source_matched_nmr_selection
+input_path: data/processed/targets/matched_443_ei_priority_gcms.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/matched_443_ei_priority_gcms.csv
+  audit_path: data/processed/audits/matched_443_ei_priority_gcms.csv

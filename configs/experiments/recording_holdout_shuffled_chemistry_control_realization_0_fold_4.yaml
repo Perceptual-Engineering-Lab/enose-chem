@@ -1,0 +1,23 @@
+identifier: recording_holdout_shuffled_chemistry_control_realization_0_fold_4
+target:
+  identifier: shuffled_chemistry_control_realization_0
+  modality: control
+  source: smellnet_released_control_realization
+  input_path: data/processed/targets/shuffled_chemistry_control_realization_0.csv
+  normalization: standard
+  components: []
+model: scentformer
+window: 100
+differencing_period: 25
+learning_rate: 0.0003
+batch_size: 32
+epochs: 90
+seeds: [21, 42, 84]
+sensor_data: data/processed/sensor
+output_dir: results/runs
+resources:
+  cpus: 4
+  memory_mb: 32000
+  gpus: 1
+  runtime_minutes: 240
+held_out_recording: 4

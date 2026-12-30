@@ -1,0 +1,117 @@
+"""Configuration-driven local workflow."""
+
+from pathlib import Path
+
+configfile: "configs/suites/smoke.yaml"
+
+SUITE = config.get("suite", "smoke")
+suite_path = Path(f"configs/suites/{SUITE}.yaml")
+if suite_path != Path("configs/suites/smoke.yaml"):
+    import yaml
+    with suite_path.open() as handle:
+        suite_config = yaml.safe_load(handle)
+        if "seeds" not in suite_config:
+            config.pop("seeds", None)
+        config.update(suite_config)
+
+EXPERIMENTS = config["experiments"]
+
+
+def experiment_config(experiment):
+    import yaml
+    with Path(f"configs/experiments/{experiment}.yaml").open() as handle:
+        return yaml.safe_load(handle)
+
+
+EXPERIMENT_CONFIGS = {experiment: experiment_config(experiment) for experiment in EXPERIMENTS}
+EXPERIMENT_SEEDS = {
+    experiment: config.get("seeds", EXPERIMENT_CONFIGS[experiment].get("seeds", [42]))
+    for experiment in EXPERIMENTS
+}
+RUN_TARGETS = [
+    f"results/runs/{SUITE}/{experiment}/seed-{seed}/run.json"
+    for experiment in EXPERIMENTS
+    for seed in EXPERIMENT_SEEDS[experiment]
+]
+
+
+EXPERIMENT_TARGETS = {
+    experiment: EXPERIMENT_CONFIGS[experiment]["target"]["identifier"]
+    for experiment in EXPERIMENTS
+}
+
+
+def experiment_resources(experiment):
+    return EXPERIMENT_CONFIGS[experiment].get("resources", {})
+
+
+def train_memory(wildcards):
+    if SUITE == "smoke":
+        return 16000
+    return experiment_resources(wildcards.experiment).get("memory_mb", 16000)
+
+
+def train_runtime(wildcards):
+    if SUITE == "smoke":
+        return 10
+    return experiment_resources(wildcards.experiment).get("runtime_minutes", 120)
+
+
+def train_cpus(wildcards):
+    if SUITE == "smoke":
+        return 2
+    return experiment_resources(wildcards.experiment).get("cpus", 4)
+
+
+def training_target(wildcards):
+    target = EXPERIMENT_TARGETS[wildcards.experiment]
+    if target in {"sensor_only", "learned_class_vector_control"}:
+        return []
+    return [f"data/processed/targets/{target}.csv"]
+
+
+def component_targets(wildcards):
+    import yaml
+    with Path(f"configs/targets/{wildcards.target}.yaml").open() as handle:
+        target_config = yaml.safe_load(handle)
+    return target_config.get("selection", {}).get("component_paths", [])
+
+rule all:
+    input:
+        RUN_TARGETS
+
+
+rule build_target:
+    input:
+        config="configs/targets/{target}.yaml",
+        components=component_targets
+    output:
+        "data/processed/targets/{target}.csv"
+    threads: 2
+    resources:
+        mem_mb=8000,
+        runtime=30,
+        gpu=0
+    shell:
+        "enose-chem targets build --config {input.config}"
+
+rule train:
+    input:
+        config="configs/experiments/{experiment}.yaml",
+        target=training_target
+    output:
+        f"results/runs/{SUITE}/{{experiment}}/seed-{{seed}}/run.json"
+    threads: train_cpus
+    resources:
+        mem_mb=train_memory,
+        runtime=train_runtime,
+        gpu=1
+    params:
+        overrides=("--epochs 1 --data-fraction 0.1" if SUITE == "smoke" else "")
+    shell:
+        "export CUBLAS_WORKSPACE_CONFIG=${{CUBLAS_WORKSPACE_CONFIG:-:4096:8}}; "
+        "PYTHONPATH=src python -m enose_chem.cli train "
+        "--config {input.config} --seed {wildcards.seed} "
+        f"--output-dir results/runs/{SUITE} "
+        "{params.overrides}"
+

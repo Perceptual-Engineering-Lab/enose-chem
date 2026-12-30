@@ -1,0 +1,16 @@
+comparison,metric,target,baseline,source,n_seeds,mean_delta,sd_delta,bootstrap_ci95_low,bootstrap_ci95_high,positive_seeds,negative_seeds,zero_seeds
+acq_aware_gcms_minus_sensor,acc1,mode2,sensor,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,2.9282882892753017,1.7111644693148338,1.8725113611059805,3.884962894467714,10,0,0
+acq_aware_gcms_minus_sensor,acc5,mode2,sensor,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,-0.8565721806302008,2.2163434240346973,-2.131471842171183,0.4581688648438542,4,6,0
+acq_aware_gcms_minus_sensor,f1_macro,mode2,sensor,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,2.8917677145800766,1.8573574342971582,1.7382989095373935,3.931575613558679,9,1,0
+acq_aware_gcms_minus_acq_agnostic_gcms,acc1,mode2,unfiltered_gc_ms,models/robustness_summary/all_runs.csv,10,0.9960156679153436,2.247849501185126,-0.47808706760406566,2.1513938903808594,8,2,0
+acq_aware_gcms_minus_acq_agnostic_gcms,acc5,mode2,unfiltered_gc_ms,models/robustness_summary/all_runs.csv,10,1.394420862197876,2.20827258538832,0.09959995746612549,2.7091610431671143,7,3,0
+acq_aware_gcms_minus_acq_agnostic_gcms,f1_macro,mode2,unfiltered_gc_ms,models/robustness_summary/all_runs.csv,10,1.0404347487469885,2.6252239049309227,-0.6210912388960468,2.4462228639187207,7,3,0
+scent_minus_binned_gcms,acc1,scent_molformer,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,0.6374502182006843,3.0628094612134533,-1.1553782224655145,2.430279269814492,6,4,0
+scent_minus_binned_gcms,acc5,scent_molformer,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,-1.9322705268859863,1.992141638656493,-3.0278879404067993,-0.7171320915222168,1,8,1
+scent_minus_binned_gcms,f1_macro,scent_molformer,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,0.7181557185279808,3.1124968035280163,-1.06042217995201,2.5096495976995845,6,4,0
+rose_nmr_minus_binned_nmr,acc1,source_matched_rose_nmr,source_matched_binned_nmr,models/robustness_summary/all_runs.csv,10,-1.8326693773269676,2.4447844080567984,-3.22709083557129,-0.3984087705612197,2,8,0
+rose_nmr_minus_binned_nmr,acc5,source_matched_rose_nmr,source_matched_binned_nmr,models/robustness_summary/all_runs.csv,10,-1.0756975412368774,1.5886364391368395,-1.9920313358306885,-0.1195228099822998,2,8,0
+rose_nmr_minus_binned_nmr,f1_macro,source_matched_rose_nmr,source_matched_binned_nmr,models/robustness_summary/all_runs.csv,10,-1.6095634599252562,2.3713717323551053,-3.091618880251127,-0.2992356151993686,2,8,0
+gcms_total_area_nmr_minus_gcms,acc1,mode2_nmr_filtered_total_area,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,0.3386461734771743,3.3636574909629546,-1.6334658861160256,2.3306787163019194,6,4,0
+gcms_total_area_nmr_minus_gcms,acc5,mode2_nmr_filtered_total_area,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,-0.27888476848602295,1.7063918035756962,-1.2151408195495605,0.7773914486169743,4,6,0
+gcms_total_area_nmr_minus_gcms,f1_macro,mode2_nmr_filtered_total_area,mode2,models/causal_analysis_summary/paired_statistics_input_runs.csv,10,0.5769550134090956,3.4149381803339107,-1.3618982264296136,2.603843917674534,6,4,0

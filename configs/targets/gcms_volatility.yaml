@@ -1,0 +1,9 @@
+identifier: gcms_volatility
+modality: gcms
+source: foodb_compound_annotations
+input_path: data/processed/targets/gcms_volatility.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/gcms_volatility.csv
+  audit_path: data/processed/audits/gcms_volatility.csv

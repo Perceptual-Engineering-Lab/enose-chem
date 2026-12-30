@@ -1,0 +1,10 @@
+suite: smoke
+seeds: [42]
+experiments:
+  - sensor_only
+  - ei_priority_gcms
+  - ei_priority_gcms_total_area_1h_nmr
+  - scent_gcms
+  - rose_1h_nmr
+  - learned_class_vector_control
+

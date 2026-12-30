@@ -1,0 +1,23 @@
+identifier: learned_class_vector_control
+target:
+  identifier: learned_class_vector_control
+  modality: control
+  source: trainable_class_identity
+  input_path: data/processed/targets/learned_class_vector_control.csv
+  normalization: none
+  components: []
+  output_dim: 460
+model: scentformer
+window: 100
+differencing_period: 25
+learning_rate: 0.0003
+batch_size: 32
+epochs: 90
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+sensor_data: data/processed/sensor
+output_dir: results/runs
+resources:
+  cpus: 4
+  memory_mb: 32000
+  gpus: 1
+  runtime_minutes: 240

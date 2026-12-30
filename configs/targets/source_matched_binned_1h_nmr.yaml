@@ -1,0 +1,9 @@
+identifier: source_matched_binned_1h_nmr
+modality: nmr
+source: pubchem_source_matched_1h_nmr
+input_path: data/processed/targets/source_matched_binned_1h_nmr.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/source_matched_binned_1h_nmr.csv
+  audit_path: data/processed/audits/source_matched_binned_1h_nmr.csv

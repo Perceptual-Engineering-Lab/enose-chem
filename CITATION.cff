@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or release artifacts, please cite the paper and repository."
+title: "enose-chem: Chemical supervision experiments for electronic-nose learning"
+type: software
+authors:
+  - family-names: "Kim"
+    given-names: "Tae Wook"
+    alias: "Terry"
+repository-code: "https://github.com/Perceptual-Engineering-Lab/enose-chem"
+url: "https://github.com/Perceptual-Engineering-Lab/enose-chem"
+date-released: 2026-12-30
+license: MIT
+abstract: >
+  Reproducible code, manifests, and canonical result summaries for controlled
+  experiments testing whether chemical supervision improves electronic-nose
+  recognition and whether recognition gains establish chemical grounding.
+preferred-citation:
+  type: conference-paper
+  title: "Chemical Supervision for Electronic Noses: Recognition Gains Do Not Establish Chemical Grounding"
+  authors:
+    - family-names: "Kim"
+      given-names: "Tae Wook"
+      alias: "Terry"
+  conference:
+    name: "AAAI-27 Workshop, final venue to be updated"
+  year: 2027
+  url: "https://github.com/Perceptual-Engineering-Lab/enose-chem"

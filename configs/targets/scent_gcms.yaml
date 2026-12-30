@@ -1,0 +1,9 @@
+identifier: scent_gcms
+modality: gcms
+source: scent_compound_embeddings
+input_path: data/processed/targets/scent_gcms.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/scent_gcms.csv
+  audit_path: data/processed/audits/scent_gcms.csv

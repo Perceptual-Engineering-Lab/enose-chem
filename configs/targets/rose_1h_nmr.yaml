@@ -1,0 +1,9 @@
+identifier: rose_1h_nmr
+modality: nmr
+source: rose_compound_embeddings
+input_path: data/processed/targets/rose_1h_nmr.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/rose_1h_nmr.csv
+  audit_path: data/processed/audits/rose_1h_nmr.csv

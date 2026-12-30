@@ -1,0 +1,9 @@
+suite: sensor_embedding_rsa
+seeds: [1, 7, 21, 42, 63, 84, 100, 126, 168, 210]
+experiments:
+  - sensor_only
+  - ei_priority_gcms
+  - random_class_vector_control_realization_0
+  - shuffled_chemistry_control_realization_0
+  - random_class_vector_control_realization_1
+  - shuffled_chemistry_control_realization_1

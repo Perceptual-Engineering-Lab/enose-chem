@@ -1,0 +1,9 @@
+identifier: random_class_vector_control
+modality: control
+source: deterministic_generated
+input_path: data/processed/targets/random_class_vector_control.csv
+normalization: standard
+components: []
+selection:
+  source_path: data/interim/sources/class_labels.csv
+  audit_path: data/processed/audits/random_class_vector_control.csv

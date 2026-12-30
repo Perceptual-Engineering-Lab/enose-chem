@@ -1,0 +1,9 @@
+identifier: total_area_1h_nmr
+modality: nmr
+source: pubchem_compound_reference_spectra
+input_path: data/processed/targets/total_area_1h_nmr.csv
+normalization: l1_total_area
+components: []
+selection:
+  source_path: data/interim/sources/total_area_1h_nmr.csv
+  audit_path: data/processed/audits/total_area_1h_nmr.csv

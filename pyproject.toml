@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "enose-chem"
+version = "0.1.0"
+description = "Reproducible chemical supervision experiments for electronic-nose sensing"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Tae Wook (Terry) Kim" }]
+dependencies = [
+  "huggingface-hub>=0.27",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "typer>=0.15",
+]
+
+[project.optional-dependencies]
+scent = ["torch>=2.3", "transformers>=4.45"]
+rose = ["torch>=2.3", "transformers>=4.45"]
+plot = ["matplotlib>=3.9", "seaborn>=0.13"]
+workflow = ["snakemake>=8.20"]
+dev = ["pytest>=8.3", "pytest-cov>=5", "ruff>=0.8"]
+
+[project.scripts]
+enose-chem = "enose_chem.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enose_chem"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
