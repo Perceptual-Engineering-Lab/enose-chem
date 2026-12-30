@@ -28,7 +28,10 @@ def test_paper_reproduction_target_paths_are_explicit() -> None:
         assert aux_paths == [root / suffix for suffix in aux_suffixes]
 
 
-def test_paper_reproduction_accepts_staged_base_data_layout() -> None:
-    root = Path(__file__).resolve().parents[1] / "data" / "processed" / "sensor"
+def test_paper_reproduction_accepts_staged_base_data_layout(tmp_path: Path) -> None:
+    root = tmp_path / "sensor"
+    (root / "base_data" / "training").mkdir(parents=True)
+    (root / "base_data" / "testing").mkdir(parents=True)
+
     assert _resolve_sensor_split(root, "training") == root / "base_data" / "training"
     assert _resolve_sensor_split(root, "testing") == root / "base_data" / "testing"
