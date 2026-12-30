@@ -179,13 +179,14 @@ uv run python scripts/run_smellnet_paper_exact.py \
 ```
 
 That runtime reports Python `3.14.7`, torch `2.14.0+cu130`, CUDA `13.0`, cuDNN
-`92400`, NumPy `2.5.3`, pandas `3.0.6`, and scikit-learn `1.9.1`. A one-seed
-fresh rerun of `matched_443_ei_priority_gcms` matched the historical SmellNet
-artifact exactly: Acc@1 `55.179286`, Acc@5 `84.462154`, macro F1 `53.284393`.
+`92400`, NumPy `2.5.3`, pandas `3.0.6`, and scikit-learn `1.9.1`. Use the
+single-seed parity check below to compare fresh reruns with archived artifacts;
+small seed-level differences can still occur across GPU/runtime contexts even
+when the released data and vendored SmellNet code are unchanged.
 
 The repository also smoke-tests under the default `uv` environment. This newer
-stack executes the vendored runner, but single-seed metrics can drift from the
-historical artifacts.
+stack executes the vendored runner, but single-seed metrics are not expected to
+be bitwise identical to historical artifacts.
 
 See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the full independent-HPC
 workflow and runtime contract.

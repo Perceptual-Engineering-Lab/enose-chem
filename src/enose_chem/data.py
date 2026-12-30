@@ -47,6 +47,16 @@ def download(repository: str, destination: Path, revision: str | None = None) ->
     return Path(result)
 
 
+def download_release(repository: str, destination: Path, revision: str | None = None) -> Path:
+    result = snapshot_download(
+        repo_id=repository,
+        repo_type="dataset",
+        revision=revision,
+        local_dir=destination,
+    )
+    return Path(result)
+
+
 def stage(source: Path, staging: Path, manifest: Path, dry_run: bool = False) -> list[Path]:
     source_root = source.resolve()
     rows = read_manifest(manifest)
@@ -103,7 +113,7 @@ def upload(
     )
     if manifest is not None:
         with tempfile.TemporaryDirectory(prefix="enose-chem-verification-") as directory:
-            downloaded = download(repository, Path(directory))
+            downloaded = download_release(repository, Path(directory))
             errors = verify_manifest(downloaded, manifest)
             if errors:
                 raise RuntimeError("post-upload verification failed: " + "; ".join(errors))
